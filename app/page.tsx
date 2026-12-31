@@ -4,6 +4,7 @@ import { useEffect, useMemo, useState } from "react";
 import { motion } from "framer-motion";
 import { ArrowDown, Download, Upload, Check, LockKeyhole, Menu, X } from "lucide-react";
 import { AppData, initialData, StudyEntry, WeeklyReview } from "@/lib/data";
+import AmbientPlayer from "./AmbientPlayer";
 
 const STORAGE_KEY = "becoming-2027-data";
 const manifestNames = [
@@ -150,6 +151,7 @@ export default function Home() {
         <div className={menu ? "nav-links open" : "nav-links"}>
           {[["Roadmap","roadmap"],["Manifestations","manifestations"],["Daily","daily"],["Review","review"],["Manifesto","manifesto"]].map(([label,id]) => <a key={id} href={`#${id}`} onClick={()=>setMenu(false)}>{label}</a>)}
         </div>
+        <AmbientPlayer />
       </nav>
 
       <section id="top" className="hero">
